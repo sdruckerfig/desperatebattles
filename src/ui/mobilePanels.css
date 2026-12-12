@@ -202,7 +202,11 @@
     font-size: 15px;
     padding: 0.5em 0.3em;
   }
-  .menu-panel .settings-tabs,
+  .menu-panel .settings-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr));
+    margin-top: 0.4em;
+  }
   .menu-panel .difficulty-tabs {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

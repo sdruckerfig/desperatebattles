@@ -41,7 +41,8 @@ export class Game {
     this.ui.addEventListener('focusin', (e) => {
       if (e.target.matches('nav button:enabled:not(.selected)')) this.select(e.target)
     })
-    this.ui.addEventListener('pointerover', (e) => {
+    // A stationary mouse can receive pointerover when D-pad selection changes the layout.
+    this.ui.addEventListener('pointermove', (e) => {
       const b = e.target.closest('nav button:enabled')
       if (b && !b.classList.contains('selected')) this.select(b)
     })

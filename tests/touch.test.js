@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { Input, bindings } from '../src/core/Input.js'
+import { Controllers } from '../src/core/Controllers.js'
 import {
   TouchFlight,
   TouchState,
@@ -141,7 +142,11 @@ test('keyboard, gamepad and touch input combine and interruptions clear taps, ax
   const { input, down, up, touch, state } = setup()
   touch.command('track')
   input.held.add('KeyW')
-  input.pad = { buttons: [], axes: [0.7, 0, 0, 0] }
+  input.controllers = new Controllers()
+  const pad = { index: 0, id: 'test', mapping: 'standard', buttons: [], axes: [0, 0, 0, 0] }
+  input.controllers.poll([pad], input.game.settings, true)
+  pad.axes[0] = 0.7
+  input.controllers.poll([pad], input.game.settings, true)
   down(10, 'boost')
   down(11, 'fire')
   const before = input.sample()
@@ -154,7 +159,7 @@ test('keyboard, gamepad and touch input combine and interruptions clear taps, ax
   input.clear()
   const after = input.sample()
   assert.equal(state.pointers.size, 0)
-  assert.ok(!after.boost && !after.fire && !after.special && !after.thrust && !after.track)
+  assert.ok(!after.boost && !after.fire && !after.special && !after.thrust && !after.track && !after.strafe)
 })
 test('training uses tap prompts, shield toggle and the correct navigation action', () => {
   const { sim, touch } = setup()

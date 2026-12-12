@@ -20,6 +20,11 @@ export function settingsPanel(s, tab = 'Flight') {
       flag('freeSpin', 'Free rotation · coast after turning') +
       '<small>In Newtonian flight, cut thrust to coast. Turn to aim without changing course. Brake applies counterthrust and stops rotation.</small>' +
       flag('minimal', 'Minimal HUD'),
+    Controllers:
+      '<small>Press and release a button, then center the sticks. Right stick moves the cursor. Left stick scrolls. Cross/A or R2/RT activates. L2/LT selects the previous choice. Use the D-pad to focus controls and Circle/B to return.</small>' +
+      '<small>Choose a preset or assign individual controls. Thrust is relative. Unrecognized devices need initial setup with mouse, keyboard or touch.</small>' +
+      '<div id="controller-config"></div>' +
+      '<img class="controller-map" src="../media/controller-map.svg" alt="Controller flight presets and menu controls">',
     Video:
       select('quality', 'Resolution', {
         low: 'Low · 70%',

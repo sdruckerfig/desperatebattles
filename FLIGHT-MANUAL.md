@@ -126,6 +126,24 @@ Connect a controller with the browser's standard mapping and press a button to w
 
 Navigate menus with the D-pad and select with **A**. **B** returns. In the map, move between sectors with the D-pad and jump with **A**. To toggle shields, open Engineering with D-pad down and select the shield control with **A**. Adjust stick dead zone and vertical inversion in **Settings → Flight**.
 
+### Custom controllers and multiple devices
+
+Connect USB or Bluetooth controllers, focus the game and press/release a button. A browser-standard DualShock 4 uses Cross/Circle/Square/Triangle in place of A/B/X/Y. For nonstandard layouts, use **Settings → Controllers** to inspect and assign each device's axes and buttons. Standard layouts can also be overridden explicitly. Center mapped axes and release buttons before flying. Use a centered control for relative thrust adjustment; absolute throttle levers are not supported in this version. Device availability depends on the browser and OS. Adjust the dead zone in **Settings → Flight**.
+
+### Controller presets and menu cursor
+
+Press and release Cross/A with the game focused. Center both sticks. In menus, move the in-game cursor with the right stick and scroll the panel under it with the left stick vertically. Cross/A or R2/RT activates the target. On a dropdown, these advance one choice and L2/LT goes back one. Point along a slider to set its value. The D-pad switches to focus navigation. Use up/down to move between controls and left/right to adjust a focused slider or dropdown. Circle/B returns. Options pauses and resumes play. The map retains its D-pad sector controls. The cursor cannot move the system mouse or click the flight canvas.
+
+| Flight preset | Left stick | Right stick | Hold L3 and move vertically |
+| --- | --- | --- | --- |
+| Classic (standard default) | Strafe and thrust | Aim | Left stick for lift |
+| Southpaw | Aim | Strafe and thrust | Right stick for lift |
+| Spaceflight | Strafe and lift | Aim | Left stick for thrust |
+
+Open **Settings → Controllers** for the diagram and live diagnostics. Leave a browser-standard DualShock 4 on Classic for the original bindings. Only select **DualShock 4 Windows raw HID** if the raw readings match. Check Cross/Circle/Square/Triangle at buttons 1/2/0/3, Options at 9, sticks on axes 0/1 and 2/5, triggers sweeping −1 to +1 on 3/4, and D-pad on 9. This preset translates those readings into Classic. The control counts alone cannot identify the layout.
+
+Other raw devices need initial setup with a mouse, keyboard, touch or another configured controller. Select a standard-order preset only if the positions match. Manual profiles can use yaw/pitch for pointer motion, thrust for scrolling and fire/track for next/previous. Known presets retain menu controls while editing, even when flight bindings are empty. Center the sticks and release all buttons after changing a preset or screen.
+
 ## Shipyard
 
 Open **Shipyard** and choose a hull. Each comes fully equipped. Switching hulls loads that hull's preset, including its name, paint, modules and shield layout. **Reset hull** restores the current preset. **Undo** steps back through changes. Drag the model or focus it and use the arrows to inspect your ship. **Center** resets the view. When the preview has focus, **Home** centers it and **Space** toggles rotation.

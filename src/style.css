@@ -211,7 +211,6 @@ nav button svg:last-child {
   width: 1em;
 }
 nav button.selected:not(:disabled),
-nav button:hover:not(:disabled),
 nav button:focus-visible {
   clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%);
   background: linear-gradient(105deg, #ff8a3d, #ff7024);
@@ -392,6 +391,21 @@ input[type='range'] {
   font-size: 0.88em;
   letter-spacing: 0.025em;
   padding: 0.72em;
+}
+#controller-config fieldset {
+  min-width: 0;
+  margin: 1em 0;
+  padding: 0.65em;
+  border: 1px solid #345265;
+  overflow-wrap: anywhere;
+}
+#controller-config legend {
+  max-width: 100%;
+  color: var(--cyan);
+}
+#controller-config summary {
+  cursor: pointer;
+  padding-block: 0.5em;
 }
 button.primary {
   color: #170e07;
@@ -859,4 +873,29 @@ a {
   .face-bank progress {
     display: none;
   }
+}
+
+.controller-pointer { position: fixed; left: 0; top: 0; width: 18px; height: 18px; border: 2px solid #8ff4ff; border-radius: 50%; background: #10283a88; box-shadow: 0 0 8px #70dfff; pointer-events: none; z-index: 2147483647; margin: -9px 0 0 -9px; }
+.controller-pointer[hidden] { display: none; }
+.controller-map { display: block; width: 100%; height: auto; margin: .7rem 0; }
+
+#controller-config button {
+  display: block;
+  max-width: 100%;
+  margin-block: .35em;
+  white-space: normal;
+  text-align: left;
+  font-size: .82em;
+}
+#controller-config button[aria-pressed="true"] {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+.controller-readings {
+  font: .77em/1.5 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+#interface :is(button, input, select, summary):focus:not(nav button) {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
 }

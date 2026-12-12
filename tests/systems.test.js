@@ -4,6 +4,7 @@ import { Simulation } from '../src/simulation/Simulation.js'
 import { coverage, adjustment } from '../src/simulation/Navigation.js'
 import { flight, travel, physics } from '../src/configuration/balance.js'
 import { Input, bindings } from '../src/core/Input.js'
+import { Controllers } from '../src/core/Controllers.js'
 import { Instructor } from '../src/ui/Guide.js'
 import { read, store, score } from '../src/persistence/Store.js'
 import { enemyShip, heroShip, stationModel, salvageModel } from '../src/rendering/Models.js'
@@ -52,9 +53,14 @@ test('standard gamepad axes, dead zone, invert, click retention and brake', () =
   const input = Object.create(Input.prototype)
   input.game = { settings: { keys: bindings, deadzone: 0.15, sensitivity: 1 } }
   input.held = new Set()
+  input.controllers = new Controllers()
   input.clear()
   const buttons = Array.from({ length: 16 }, () => ({ pressed: false }))
-  input.pad = { axes: [0.14, -1, 0.6, 1], buttons }
+  const pad = { index: 0, id: 'test', mapping: 'standard', axes: [0, 0, 0, 0], buttons }
+  const poll = () => input.controllers.poll([pad], input.game.settings, true)
+  poll()
+  pad.axes = [0.14, -1, 0.6, 1]
+  poll()
   input.tap('fire')
   const axes = input.sample()
   assert.equal(axes.thrust, 1)
@@ -65,14 +71,17 @@ test('standard gamepad axes, dead zone, invert, click retention and brake', () =
   assert.equal(input.sample().fire, false)
   buttons[2].pressed = buttons[11].pressed = true
   input.game.settings.invert = true
+  poll()
   assert.equal(input.sample().pitch, 1)
   assert.equal(input.sample().special, true)
   assert.equal(input.sample().brake, true)
   buttons[10].pressed = true
+  poll()
   assert.equal(input.sample().lift, 1)
   assert.equal(input.sample().thrust, 0)
   assert.equal(input.sample().boost, false)
-  input.pad.axes[1] = 0
+  pad.axes[1] = 0
+  poll()
   assert.equal(input.sample().boost, true)
 })
 
